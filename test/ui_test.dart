@@ -666,7 +666,7 @@ void main() {
     });
   }
 
-  testWidgets('Fresh installation opens one-time administrator setup', (
+  testWidgets('Fresh installation displays inline administrator setup', (
     tester,
   ) async {
     await binding.setSurfaceSize(const Size(1366, 720));
@@ -674,8 +674,10 @@ void main() {
     final store = FinanceStore(FinanceDatabase.open(path: ':memory:'));
     await tester.pumpWidget(FinanceApp(store: store));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('admin-setup-dialog')), findsOneWidget);
+    expect(find.byKey(const ValueKey('admin-setup-card')), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
     expect(find.text('Admin Account Setup'), findsOneWidget);
+    expect(find.byKey(const ValueKey('login-submit')), findsNothing);
     for (final field in ['name', 'username', 'password', 'confirm']) {
       expect(find.byKey(ValueKey('setup-$field')), findsOneWidget);
     }
@@ -683,13 +685,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('setup-error')), findsOneWidget);
     expect(store.needsAccount, isTrue);
-    await tester.tap(find.text('Cancel'));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('admin-setup-dialog')), findsNothing);
-    expect(find.text('SET UP ADMIN'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('login-submit')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('admin-setup-dialog')), findsOneWidget);
+    expect(store.user, isNull);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
