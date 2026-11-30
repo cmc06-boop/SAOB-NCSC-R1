@@ -125,7 +125,7 @@ class _LoginPageState extends State<LoginPage> {
         final scale = sx < sy ? sx : sy;
         final setup = widget.store.needsAccount;
         final showMessage = _error != null;
-        final cardHeight = setup ? 775.0 : showMessage ? 665.0 : 605.0;
+        final cardHeight = setup ? 805.0 : showMessage ? 665.0 : 605.0;
         return Stack(
           fit: StackFit.expand,
           children: [
@@ -521,7 +521,8 @@ class _AdminSetupCardState extends State<_AdminSetupCard> {
       ],
     ),
     padding: const EdgeInsets.fromLTRB(35, 30, 35, 26),
-    child: Column(
+    child: SingleChildScrollView(
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Center(child: Container(
@@ -588,6 +589,7 @@ class _AdminSetupCardState extends State<_AdminSetupCard> {
           Expanded(child: Divider(color: Color(0xffaab5c9))),
         ]),
       ],
+      ),
     ),
   );
 }
