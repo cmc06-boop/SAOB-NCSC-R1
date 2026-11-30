@@ -764,10 +764,10 @@ class _DashboardPageState extends State<DashboardPage> {
                   ? 2
                   : 1;
               const metrics = [
-                ('Total Allotment', 'database'),
-                ('Total Obligation', 'clipboard-check'),
-                ('Total Disbursement', 'wallet'),
-                ('Remaining Balance', 'chart-no-axes-column-increasing'),
+                ('Total Allotment', 'savings'),
+                ('Total Obligation', 'receipt-long'),
+                ('Total Disbursement', 'payments'),
+                ('Remaining Balance', 'wallet'),
               ];
               final amounts = [
                 t.allotment,

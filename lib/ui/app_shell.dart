@@ -14,9 +14,9 @@ import 'theme.dart';
 
 const _menus = [
   ('dashboard', 'Dashboard', 'layout-dashboard'),
-  ('budget', 'Budget Utilization', 'wallet'),
+  ('budget', 'Budget Utilization', 'account-balance'),
   ('reports', 'Reports', 'file-text'),
-  ('audit', 'Audit Trail', 'history'),
+  ('audit', 'Audit Trail', 'fact-check'),
   ('programs', 'Programs', 'layers-3'),
   ('uacs', 'UACS Reference', 'book-open'),
 ];
