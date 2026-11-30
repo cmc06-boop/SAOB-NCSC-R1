@@ -880,7 +880,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('Logout modal matches the centered gradient reference layout', (
+  testWidgets('Logout modal matches the centered plain white layout', (
     tester,
   ) async {
     await binding.setSurfaceSize(const Size(1366, 720));
@@ -908,7 +908,9 @@ void main() {
     final surface = tester.widget<Container>(
       find.byKey(const ValueKey('logout-surface')),
     );
-    expect((surface.decoration as BoxDecoration).gradient, isA<LinearGradient>());
+    final decoration = surface.decoration as BoxDecoration;
+    expect(decoration.gradient, isNull);
+    expect(decoration.color, Colors.white);
     expect(tester.widget<Text>(find.text('Log Out?')).textAlign,
         TextAlign.center);
     expect(
