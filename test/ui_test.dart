@@ -666,7 +666,7 @@ void main() {
     });
   }
 
-  testWidgets('Fresh installation shows maintenance notice, not sign up', (
+  testWidgets('Fresh installation opens one-time administrator setup', (
     tester,
   ) async {
     await binding.setSurfaceSize(const Size(1366, 720));
@@ -674,17 +674,22 @@ void main() {
     final store = FinanceStore(FinanceDatabase.open(path: ':memory:'));
     await tester.pumpWidget(FinanceApp(store: store));
     await tester.pumpAndSettle();
-    expect(find.text('Welcome'), findsOneWidget);
-    expect(
-      find.textContaining('No Admin account is configured'),
-      findsOneWidget,
-    );
-    expect(find.text('Create Account'), findsNothing);
-    expect(find.text('Forgot Password?'), findsNothing);
-    final login = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, 'LOGIN'),
-    );
-    expect(login.onPressed, isNull);
+    expect(find.byKey(const ValueKey('admin-setup-dialog')), findsOneWidget);
+    expect(find.text('Admin Account Setup'), findsOneWidget);
+    for (final field in ['name', 'username', 'password', 'confirm']) {
+      expect(find.byKey(ValueKey('setup-$field')), findsOneWidget);
+    }
+    await tester.tap(find.byKey(const ValueKey('setup-save')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('setup-error')), findsOneWidget);
+    expect(store.needsAccount, isTrue);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('admin-setup-dialog')), findsNothing);
+    expect(find.text('SET UP ADMIN'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('login-submit')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('admin-setup-dialog')), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
