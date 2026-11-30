@@ -29,6 +29,24 @@ class _LoginPageState extends State<LoginPage> {
   String? _error;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.store.needsAccount) _openSetup();
+    });
+  }
+
+  Future<void> _openSetup() async {
+    if (!widget.store.needsAccount) return;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => _AdminSetupDialog(store: widget.store),
+    );
+    if (mounted) setState(() {});
+  }
+
+  @override
   void dispose() {
     _username.dispose();
     _password.dispose();
@@ -329,7 +347,7 @@ class _LoginPageState extends State<LoginPage> {
                     child: Text(
                       widget.store.needsAccount
                           ? 'No Admin account is configured on this computer. '
-                              'Please contact the system maintainer.'
+                              'Complete the initial administrator setup.'
                           : _error!,
                       textAlign: TextAlign.center,
                       maxLines: 3,
@@ -348,7 +366,7 @@ class _LoginPageState extends State<LoginPage> {
                 width: 360,
                 height: 54,
                 child: HoverScaleButton(
-                  enabled: !_busy && !widget.store.needsAccount,
+                  enabled: !_busy,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
@@ -358,9 +376,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     child: FilledButton.icon(
                       key: const ValueKey('login-submit'),
-                      onPressed: _busy || widget.store.needsAccount
-                          ? null
-                          : _submit,
+                      onPressed: _busy ? null : widget.store.needsAccount ? _openSetup : _submit,
                       style: FilledButton.styleFrom(
                         backgroundColor: Colors.transparent,
                         shadowColor: Colors.transparent,
@@ -380,9 +396,9 @@ class _LoginPageState extends State<LoginPage> {
                               ),
                             )
                           : const AppIcon('log-in', size: 21),
-                      label: const Text(
-                        'LOGIN',
-                        style: TextStyle(
+                      label: Text(
+                        widget.store.needsAccount ? 'SET UP ADMIN' : 'LOGIN',
+                        style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
                         ),
@@ -413,3 +429,137 @@ class _BannerClipper extends CustomClipper<Path> {
   bool shouldReclip(covariant _BannerClipper oldClipper) => false;
 }
 
+
+class _AdminSetupDialog extends StatefulWidget {
+  const _AdminSetupDialog({required this.store});
+  final FinanceStore store;
+
+  @override
+  State<_AdminSetupDialog> createState() => _AdminSetupDialogState();
+}
+
+class _AdminSetupDialogState extends State<_AdminSetupDialog> {
+  final name = TextEditingController();
+  final username = TextEditingController();
+  final password = TextEditingController();
+  final confirmation = TextEditingController();
+  bool busy = false, showPassword = false, showConfirmation = false;
+  String? error;
+
+  @override
+  void dispose() {
+    for (final c in [name, username, password, confirmation]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> save() async {
+    if (busy) return;
+    final fullName = name.text.trim();
+    final user = username.text.trim();
+    final secret = password.text;
+    if (fullName.isEmpty || fullName.length > 120 ||
+        user.length > 64 ||
+        !RegExp(r'^[A-Za-z0-9][A-Za-z0-9._-]*$').hasMatch(user)) {
+      setState(() => error = 'Enter a full name and valid username.');
+      return;
+    }
+    if (secret.length < 12) {
+      setState(() => error = 'Password must contain at least 12 characters.');
+      return;
+    }
+    if (secret != confirmation.text) {
+      setState(() => error = 'Passwords do not match.');
+      return;
+    }
+    setState(() { busy = true; error = null; });
+    try {
+      await widget.store.createOwner(fullName, user, secret,
+          signInAfterCreation: false);
+      if (!mounted) return;
+      setState(() => busy = false);
+      Navigator.of(context).pop();
+    } catch (e) {
+      if (mounted) setState(() { busy = false; error = friendlyError(e); });
+    }
+  }
+
+  Widget field(String label, String id, TextEditingController controller,
+      {bool secret = false, bool visible = false, VoidCallback? toggle}) =>
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FieldLabel(label, style: const TextStyle(
+          fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xff132951))),
+        const SizedBox(height: 6),
+        TextField(
+          key: ValueKey('setup-$id'),
+          controller: controller,
+          enabled: !busy,
+          obscureText: secret && !visible,
+          autocorrect: !secret,
+          enableSuggestions: !secret,
+          decoration: InputDecoration(
+            hintText: secret ? '••••••••' : label,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+            suffixIcon: secret ? IconButton(
+              tooltip: visible ? 'Hide password' : 'Show password',
+              onPressed: busy ? null : toggle,
+              icon: AppIcon(visible ? 'eye' : 'eye-off', size: 19),
+            ) : null,
+          ),
+        ),
+        const SizedBox(height: 12),
+      ],
+    );
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: !busy,
+    child: AlertDialog(
+      key: const ValueKey('admin-setup-dialog'),
+      backgroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      title: const Text('Admin Account Setup', textAlign: TextAlign.center),
+      content: SizedBox(width: 420, child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text('For authorized NCSC personnel only. Set up the administrator account on this computer.',
+              textAlign: TextAlign.center, style: TextStyle(fontSize: 13)),
+            const SizedBox(height: 18),
+            field('Full Name', 'name', name),
+            field('Username', 'username', username),
+            field('Password', 'password', password, secret: true,
+              visible: showPassword, toggle: () => setState(() => showPassword = !showPassword)),
+            field('Confirm Password', 'confirm', confirmation, secret: true,
+              visible: showConfirmation, toggle: () => setState(() => showConfirmation = !showConfirmation)),
+            const Text('Use at least 12 characters for your password.',
+              style: TextStyle(fontSize: 12, color: Color(0xff545f73))),
+            if (error != null) Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(error!, key: const ValueKey('setup-error'),
+                style: const TextStyle(color: _red, fontSize: 12))),
+          ],
+        ),
+      )),
+      actionsAlignment: MainAxisAlignment.end,
+      actions: [
+        HoverScaleButton(enabled: !busy, child: TextButton(
+          style: dialogCancelStyle(),
+          onPressed: busy ? null : () => Navigator.of(context).pop(),
+          child: const Text('Cancel'),
+        )),
+        HoverScaleButton(enabled: !busy, child: FilledButton(
+          key: const ValueKey('setup-save'),
+          style: FilledButton.styleFrom(backgroundColor: const Color(0xff1e3a8a),
+            foregroundColor: Colors.white),
+          onPressed: busy ? null : save,
+          child: Text(busy ? 'Creating…' : 'Create Account'),
+        )),
+      ],
+    ),
+  );
+}
