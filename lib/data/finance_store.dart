@@ -59,8 +59,9 @@ class FinanceStore extends ChangeNotifier {
   Future<void> createOwner(
     String name,
     String username,
-    String password,
-  ) async {
+    String password, {
+    bool signInAfterCreation = true,
+  }) async {
     if (!needsAccount) {
       throw const FinanceError('An account already exists. Please sign in.');
     }
@@ -82,7 +83,11 @@ class FinanceStore extends ChangeNotifier {
         [name, username, hash],
       );
     });
-    await signIn(username, password);
+    if (signInAfterCreation) {
+      await signIn(username, password);
+    } else {
+      notifyListeners();
+    }
   }
 
   Future<void> signIn(String username, String password) async {
