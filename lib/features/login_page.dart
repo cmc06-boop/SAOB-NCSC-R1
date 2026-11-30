@@ -27,6 +27,7 @@ class _LoginPageState extends State<LoginPage> {
   bool _showPassword = false;
   bool _busy = false;
   String? _error;
+  bool _setupHasError = false;
 
   @override
   void dispose() {
@@ -125,7 +126,7 @@ class _LoginPageState extends State<LoginPage> {
         final scale = sx < sy ? sx : sy;
         final setup = widget.store.needsAccount;
         final showMessage = _error != null;
-        final cardHeight = setup ? 805.0 : showMessage ? 665.0 : 605.0;
+        final cardHeight = setup ? (_setupHasError ? 750.0 : 700.0) : showMessage ? 665.0 : 605.0;
         return Stack(
           fit: StackFit.expand,
           children: [
@@ -239,7 +240,14 @@ class _LoginPageState extends State<LoginPage> {
                         child: SizedBox(
                           width: 520,
                           height: cardHeight,
-                          child: setup ? _AdminSetupCard(store: widget.store) : Stack(children: [
+                          child: setup ? _AdminSetupCard(
+                            store: widget.store,
+                            onErrorChanged: (hasError) {
+                              if (mounted && _setupHasError != hasError) {
+                                setState(() => _setupHasError = hasError);
+                              }
+                            },
+                          ) : Stack(children: [
               Positioned(left: 0, top: 0, width: 520, height: cardHeight, child: Container(
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(color: _cardWhite, borderRadius: BorderRadius.circular(42), boxShadow: const [
@@ -414,8 +422,9 @@ class _BannerClipper extends CustomClipper<Path> {
 
 
 class _AdminSetupCard extends StatefulWidget {
-  const _AdminSetupCard({required this.store});
+  const _AdminSetupCard({required this.store, required this.onErrorChanged});
   final FinanceStore store;
+  final ValueChanged<bool> onErrorChanged;
 
   @override
   State<_AdminSetupCard> createState() => _AdminSetupCardState();
@@ -437,6 +446,11 @@ class _AdminSetupCardState extends State<_AdminSetupCard> {
     super.dispose();
   }
 
+  void setError(String? message) {
+    setState(() => error = message);
+    widget.onErrorChanged(message != null);
+  }
+
   Future<void> save() async {
     if (busy) return;
     final fullName = name.text.trim();
@@ -445,24 +459,28 @@ class _AdminSetupCardState extends State<_AdminSetupCard> {
     if (fullName.isEmpty || fullName.length > 120 ||
         user.length > 64 ||
         !RegExp(r'^[A-Za-z0-9][A-Za-z0-9._-]*$').hasMatch(user)) {
-      setState(() => error = 'Enter a full name and valid username.');
+      setError('Enter a full name and valid username.');
       return;
     }
     if (secret.length < 12) {
-      setState(() => error = 'Password must contain at least 12 characters.');
+      setError('Password must contain at least 12 characters.');
       return;
     }
     if (secret != confirmation.text) {
-      setState(() => error = 'Passwords do not match.');
+      setError('Passwords do not match.');
       return;
     }
-    setState(() { busy = true; error = null; });
+    setState(() => busy = true);
+    setError(null);
     try {
       await widget.store.createOwner(fullName, user, secret);
       if (!mounted) return;
       setState(() => busy = false);
     } catch (e) {
-      if (mounted) setState(() { busy = false; error = friendlyError(e); });
+      if (mounted) {
+        setState(() => busy = false);
+        setError(friendlyError(e));
+      }
     }
   }
 
@@ -473,6 +491,7 @@ class _AdminSetupCardState extends State<_AdminSetupCard> {
       child: TextField(
         key: ValueKey('setup-$id'),
         controller: controller,
+        onChanged: (_) { if (error != null) setError(null); },
         enabled: !busy,
         obscureText: secret && !visible,
         autocorrect: !secret,
@@ -549,14 +568,15 @@ class _AdminSetupCardState extends State<_AdminSetupCard> {
         const SizedBox(height: 12),
         field('Confirm Password', 'confirm', confirmation, secret: true,
           visible: showConfirmation, toggle: () => setState(() => showConfirmation = !showConfirmation)),
-        const SizedBox(height: 10),
-        const Text('Use at least 12 characters for your password.',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 15, color: Color(0xff545f73))),
-        SizedBox(height: error == null ? 28 : 48, child: Center(child: error == null ? const SizedBox.shrink() :
-          Text(error!, key: const ValueKey('setup-error'), maxLines: 2,
+        if (error != null) ...[
+          const SizedBox(height: 8),
+          SizedBox(height: 42, child: Center(child: Text(
+            error!, key: const ValueKey('setup-error'), maxLines: 2,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: _red, fontSize: 16)))),
+            style: const TextStyle(color: _red, fontSize: 16),
+          ))),
+        ],
+        const SizedBox(height: 20),
         Center(child: SizedBox(width: 360, height: 54,
           child: HoverScaleButton(enabled: !busy, child: DecoratedBox(
             decoration: BoxDecoration(
