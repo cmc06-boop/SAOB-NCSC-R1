@@ -29,24 +29,6 @@ class _LoginPageState extends State<LoginPage> {
   String? _error;
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && widget.store.needsAccount) _openSetup();
-    });
-  }
-
-  Future<void> _openSetup() async {
-    if (!widget.store.needsAccount) return;
-    await showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => _AdminSetupDialog(store: widget.store),
-    );
-    if (mounted) setState(() {});
-  }
-
-  @override
   void dispose() {
     _username.dispose();
     _password.dispose();
@@ -141,8 +123,9 @@ class _LoginPageState extends State<LoginPage> {
         final sx = constraints.maxWidth / _designWidth;
         final sy = constraints.maxHeight / _designHeight;
         final scale = sx < sy ? sx : sy;
-        final showMessage = widget.store.needsAccount || _error != null;
-        final cardHeight = showMessage ? 665.0 : 605.0;
+        final setup = widget.store.needsAccount;
+        final showMessage = _error != null;
+        final cardHeight = setup ? 775.0 : showMessage ? 665.0 : 605.0;
         return Stack(
           fit: StackFit.expand,
           children: [
@@ -256,7 +239,7 @@ class _LoginPageState extends State<LoginPage> {
                         child: SizedBox(
                           width: 520,
                           height: cardHeight,
-                          child: Stack(children: [
+                          child: setup ? _AdminSetupCard(store: widget.store) : Stack(children: [
               Positioned(left: 0, top: 0, width: 520, height: cardHeight, child: Container(
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(color: _cardWhite, borderRadius: BorderRadius.circular(42), boxShadow: const [
@@ -376,7 +359,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     child: FilledButton.icon(
                       key: const ValueKey('login-submit'),
-                      onPressed: _busy ? null : widget.store.needsAccount ? _openSetup : _submit,
+                      onPressed: _busy ? null : _submit,
                       style: FilledButton.styleFrom(
                         backgroundColor: Colors.transparent,
                         shadowColor: Colors.transparent,
@@ -396,9 +379,9 @@ class _LoginPageState extends State<LoginPage> {
                               ),
                             )
                           : const AppIcon('log-in', size: 21),
-                      label: Text(
-                        widget.store.needsAccount ? 'SET UP ADMIN' : 'LOGIN',
-                        style: const TextStyle(
+                      label: const Text(
+                        'LOGIN',
+                        style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
                         ),
@@ -430,15 +413,15 @@ class _BannerClipper extends CustomClipper<Path> {
 }
 
 
-class _AdminSetupDialog extends StatefulWidget {
-  const _AdminSetupDialog({required this.store});
+class _AdminSetupCard extends StatefulWidget {
+  const _AdminSetupCard({required this.store});
   final FinanceStore store;
 
   @override
-  State<_AdminSetupDialog> createState() => _AdminSetupDialogState();
+  State<_AdminSetupCard> createState() => _AdminSetupCardState();
 }
 
-class _AdminSetupDialogState extends State<_AdminSetupDialog> {
+class _AdminSetupCardState extends State<_AdminSetupCard> {
   final name = TextEditingController();
   final username = TextEditingController();
   final password = TextEditingController();
@@ -475,11 +458,9 @@ class _AdminSetupDialogState extends State<_AdminSetupDialog> {
     }
     setState(() { busy = true; error = null; });
     try {
-      await widget.store.createOwner(fullName, user, secret,
-          signInAfterCreation: false);
+      await widget.store.createOwner(fullName, user, secret);
       if (!mounted) return;
       setState(() => busy = false);
-      Navigator.of(context).pop();
     } catch (e) {
       if (mounted) setState(() { busy = false; error = friendlyError(e); });
     }
@@ -487,78 +468,125 @@ class _AdminSetupDialogState extends State<_AdminSetupDialog> {
 
   Widget field(String label, String id, TextEditingController controller,
       {bool secret = false, bool visible = false, VoidCallback? toggle}) =>
-    Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        FieldLabel(label, style: const TextStyle(
-          fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xff132951))),
-        const SizedBox(height: 6),
-        TextField(
-          key: ValueKey('setup-$id'),
-          controller: controller,
-          enabled: !busy,
-          obscureText: secret && !visible,
-          autocorrect: !secret,
-          enableSuggestions: !secret,
-          decoration: InputDecoration(
-            hintText: secret ? '••••••••' : label,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-            suffixIcon: secret ? IconButton(
-              tooltip: visible ? 'Hide password' : 'Show password',
-              onPressed: busy ? null : toggle,
-              icon: AppIcon(visible ? 'eye' : 'eye-off', size: 19),
-            ) : null,
+    SizedBox(
+      height: 64,
+      child: TextField(
+        key: ValueKey('setup-$id'),
+        controller: controller,
+        enabled: !busy,
+        obscureText: secret && !visible,
+        autocorrect: !secret,
+        enableSuggestions: !secret,
+        textInputAction: id == 'confirm' ? TextInputAction.done : TextInputAction.next,
+        onSubmitted: (_) { if (id == 'confirm') save(); },
+        style: const TextStyle(color: Color(0xff29374e), fontSize: 20),
+        decoration: InputDecoration(
+          hintText: label,
+          hintStyle: const TextStyle(color: Color(0xff697182), fontSize: 19),
+          filled: true,
+          fillColor: const Color(0xfffafbff),
+          prefixIcon: AppIcon(secret ? 'lock' : 'user-round', size: 26,
+            color: const Color(0xff586377)),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(17),
+            borderSide: const BorderSide(color: Color(0xffc7cfde)),
           ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(17),
+            borderSide: const BorderSide(color: Color(0xffc4cddd), width: 1.5),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(17),
+            borderSide: const BorderSide(color: _navy, width: 2),
+          ),
+          suffixIcon: secret ? IconButton(
+            tooltip: visible ? 'Hide $label' : 'Show $label',
+            onPressed: busy ? null : toggle,
+            icon: AppIcon(visible ? 'eye' : 'eye-off', size: 24,
+              color: const Color(0xff586377)),
+          ) : null,
         ),
-        const SizedBox(height: 12),
-      ],
+      ),
     );
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: !busy,
-    child: AlertDialog(
-      key: const ValueKey('admin-setup-dialog'),
-      backgroundColor: Colors.white,
-      surfaceTintColor: Colors.transparent,
-      title: const Text('Admin Account Setup', textAlign: TextAlign.center),
-      content: SizedBox(width: 420, child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text('For authorized NCSC personnel only. Set up the administrator account on this computer.',
-              textAlign: TextAlign.center, style: TextStyle(fontSize: 13)),
-            const SizedBox(height: 18),
-            field('Full Name', 'name', name),
-            field('Username', 'username', username),
-            field('Password', 'password', password, secret: true,
-              visible: showPassword, toggle: () => setState(() => showPassword = !showPassword)),
-            field('Confirm Password', 'confirm', confirmation, secret: true,
-              visible: showConfirmation, toggle: () => setState(() => showConfirmation = !showConfirmation)),
-            const Text('Use at least 12 characters for your password.',
-              style: TextStyle(fontSize: 12, color: Color(0xff545f73))),
-            if (error != null) Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(error!, key: const ValueKey('setup-error'),
-                style: const TextStyle(color: _red, fontSize: 12))),
-          ],
-        ),
-      )),
-      actionsAlignment: MainAxisAlignment.end,
-      actions: [
-        HoverScaleButton(enabled: !busy, child: TextButton(
-          style: dialogCancelStyle(),
-          onPressed: busy ? null : () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+  Widget build(BuildContext context) => Container(
+    key: const ValueKey('admin-setup-card'),
+    decoration: BoxDecoration(
+      color: _cardWhite,
+      borderRadius: BorderRadius.circular(42),
+      boxShadow: const [
+        BoxShadow(color: Color(0x30304c92), blurRadius: 40, offset: Offset(0, 20)),
+      ],
+    ),
+    padding: const EdgeInsets.fromLTRB(35, 30, 35, 26),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Center(child: Container(
+          width: 86, height: 86,
+          decoration: const BoxDecoration(color: Color(0xffe8edf7), shape: BoxShape.circle),
+          child: const Center(child: AppIcon('user-round', size: 46, color: _navy)),
         )),
-        HoverScaleButton(enabled: !busy, child: FilledButton(
-          key: const ValueKey('setup-save'),
-          style: FilledButton.styleFrom(backgroundColor: const Color(0xff1e3a8a),
-            foregroundColor: Colors.white),
-          onPressed: busy ? null : save,
-          child: Text(busy ? 'Creating…' : 'Create Account'),
+        const SizedBox(height: 14),
+        const FittedBox(fit: BoxFit.scaleDown, child: Text(
+          'Admin Account Setup',
+          style: TextStyle(color: Color(0xff102e60), fontSize: 34, fontWeight: FontWeight.w800),
         )),
+        const SizedBox(height: 8),
+        const Text('Set up your administrator account',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 21, color: Color(0xff545f73))),
+        const SizedBox(height: 24),
+        field('Full Name', 'name', name),
+        const SizedBox(height: 12),
+        field('Username', 'username', username),
+        const SizedBox(height: 12),
+        field('Password', 'password', password, secret: true,
+          visible: showPassword, toggle: () => setState(() => showPassword = !showPassword)),
+        const SizedBox(height: 12),
+        field('Confirm Password', 'confirm', confirmation, secret: true,
+          visible: showConfirmation, toggle: () => setState(() => showConfirmation = !showConfirmation)),
+        const SizedBox(height: 10),
+        const Text('Use at least 12 characters for your password.',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 15, color: Color(0xff545f73))),
+        SizedBox(height: 48, child: Center(child: error == null ? const SizedBox.shrink() :
+          Text(error!, key: const ValueKey('setup-error'), maxLines: 2,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: _red, fontSize: 16)))),
+        Center(child: SizedBox(width: 360, height: 54,
+          child: HoverScaleButton(enabled: !busy, child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [Color(0xffdf102f), Color(0xffa90a25)]),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: FilledButton.icon(
+              key: const ValueKey('setup-save'),
+              style: FilledButton.styleFrom(
+                backgroundColor: Colors.transparent, shadowColor: Colors.transparent,
+                elevation: 0, foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+              ),
+              onPressed: busy ? null : save,
+              icon: busy ? const SizedBox(width: 23, height: 23,
+                child: CircularProgressIndicator(strokeWidth: 2.3, color: Colors.white))
+                : const AppIcon('user-round', size: 21),
+              label: Text(busy ? 'CREATING…' : 'CREATE ACCOUNT',
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
+            ),
+          )),
+        )),
+        const Spacer(),
+        const Row(children: [
+          Expanded(child: Divider(color: Color(0xffaab5c9))),
+          Expanded(flex: 8, child: Padding(padding: EdgeInsets.symmetric(horizontal: 16),
+            child: FittedBox(fit: BoxFit.scaleDown, child: Text(
+              'For authorized NCSC personnel only',
+              style: TextStyle(color: Color(0xff545f73), fontSize: 19))))),
+          Expanded(child: Divider(color: Color(0xffaab5c9))),
+        ]),
       ],
     ),
   );
