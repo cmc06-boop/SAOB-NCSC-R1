@@ -538,7 +538,7 @@ class _AdminSetupCardState extends State<_AdminSetupCard> {
         const Text('Set up your administrator account',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 21, color: Color(0xff545f73))),
-        const SizedBox(height: 24),
+        const SizedBox(height: 36),
         field('Full Name', 'name', name),
         const SizedBox(height: 12),
         field('Username', 'username', username),
