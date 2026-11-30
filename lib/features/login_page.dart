@@ -552,7 +552,7 @@ class _AdminSetupCardState extends State<_AdminSetupCard> {
         const Text('Use at least 12 characters for your password.',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 15, color: Color(0xff545f73))),
-        SizedBox(height: 48, child: Center(child: error == null ? const SizedBox.shrink() :
+        SizedBox(height: error == null ? 28 : 48, child: Center(child: error == null ? const SizedBox.shrink() :
           Text(error!, key: const ValueKey('setup-error'), maxLines: 2,
             textAlign: TextAlign.center,
             style: const TextStyle(color: _red, fontSize: 16)))),
@@ -578,7 +578,7 @@ class _AdminSetupCardState extends State<_AdminSetupCard> {
             ),
           )),
         )),
-        const Spacer(),
+        const SizedBox(height: 24),
         const Row(children: [
           Expanded(child: Divider(color: Color(0xffaab5c9))),
           Expanded(flex: 8, child: Padding(padding: EdgeInsets.symmetric(horizontal: 16),
