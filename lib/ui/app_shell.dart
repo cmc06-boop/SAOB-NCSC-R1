@@ -35,7 +35,7 @@ class _AppShellState extends State<AppShell> {
 
   Future<void> openAccount() async {
     if (!widget.store.user!.can('settings')) return;
-    await showDialog<void>(
+    await showSoftDialog<void>(
       context: context,
       builder: (ctx) => AccountDialog(store: widget.store),
     );
@@ -47,7 +47,7 @@ class _AppShellState extends State<AppShell> {
     setState(() => _backupOpen = true);
     String? safety;
     try {
-      safety = await showDialog<String>(
+      safety = await showSoftDialog<String>(
         context: context,
         barrierDismissible: false,
         builder: (_) => BackupDialog(store: widget.store),
@@ -62,7 +62,7 @@ class _AppShellState extends State<AppShell> {
   }
 
   Future<void> logout() async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showSoftDialog<bool>(
       context: context,
       builder: (dialogContext) => const CompactConfirmationDialog(
         dialogKey: ValueKey('logout-dialog'),
