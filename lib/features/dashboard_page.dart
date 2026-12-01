@@ -1143,7 +1143,7 @@ class _DashboardMetricCard extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Container(
                     width: 44,
@@ -1159,7 +1159,7 @@ class _DashboardMetricCard extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         FittedBox(
@@ -1169,7 +1169,7 @@ class _DashboardMetricCard extends StatelessWidget {
                             fontFamily: 'Arial', fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white,
                           )),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 2),
                         FittedBox(
                           alignment: Alignment.centerLeft,
                           fit: BoxFit.scaleDown,
