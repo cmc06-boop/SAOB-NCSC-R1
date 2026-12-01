@@ -235,7 +235,7 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   void _showAllPrograms(Map<String, int> shares, int allotment, int annualAllotment, Map<String, int> annualShares, {required String chartTitle, String? selectedKey}) {
-    showDialog<void>(
+    showSoftDialog<void>(
       context: context,
       builder: (dialogContext) {
         final screen = MediaQuery.sizeOf(dialogContext);
