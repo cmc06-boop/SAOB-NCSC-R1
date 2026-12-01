@@ -1143,37 +1143,37 @@ class _DashboardMetricCard extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    width: 50,
-                    height: 50,
+                    width: 44,
+                    height: 44,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
                       color: Colors.white.withValues(alpha: .16),
                       border: Border.all(color: Colors.white.withValues(alpha: .25)),
                     ),
                     alignment: Alignment.center,
-                    child: AppIcon(icon, size: 30, color: Colors.white),
+                    child: AppIcon(icon, size: 26, color: Colors.white),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         FittedBox(
                           alignment: Alignment.centerLeft,
                           fit: BoxFit.scaleDown,
                           child: Text(label, maxLines: 1, style: const TextStyle(
-                            fontFamily: 'Arial', fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white,
+                            fontFamily: 'Arial', fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white,
                           )),
                         ),
-                        const SizedBox(height: 7),
+                        const SizedBox(height: 4),
                         FittedBox(
                           alignment: Alignment.centerLeft,
                           fit: BoxFit.scaleDown,
-                          child: Text(amount, maxLines: 1, style: const TextStyle(
+                          child: Text(amount, maxLines: 1, softWrap: false, style: const TextStyle(
                             fontSize: 23, fontWeight: FontWeight.w800, color: Colors.white,
                             letterSpacing: -.4,
                           )),
