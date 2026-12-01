@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "NCSC Region I" "\0"
-            VALUE "FileDescription", "NCSC Region I Budget and Finance" "\0"
+            VALUE "FileDescription", "SAOB Management System" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "NCSC Region I Budget and Finance" "\0"
+            VALUE "InternalName", "SAOB Management System" "\0"
             VALUE "LegalCopyright", "NCSC Region I" "\0"
             VALUE "OriginalFilename", "ncsc_region1_finance.exe" "\0"
-            VALUE "ProductName", "NCSC Region I Budget and Finance" "\0"
+            VALUE "ProductName", "SAOB Management System" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
