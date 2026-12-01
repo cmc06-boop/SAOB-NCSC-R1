@@ -246,9 +246,7 @@ class _DashboardPageState extends State<DashboardPage> {
         final height = math.min(desiredHeight, screen.height - 64);
         return Dialog(
           insetPadding: const EdgeInsets.all(24),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
+          shape: const GradientDialogBorder(),
           child: SizedBox(
             width: width,
             height: height,
