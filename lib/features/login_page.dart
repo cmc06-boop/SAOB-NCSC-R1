@@ -213,7 +213,7 @@ class _LoginPageState extends State<LoginPage> {
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Statement of Allotment,\nObligations, and Balances\nManagement System',
+                    'Statement of Allotments,\nObligations, and Balances\nManagement System',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 60,
