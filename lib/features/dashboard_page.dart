@@ -1139,53 +1139,50 @@ class _DashboardMetricCard extends StatelessWidget {
           Positioned.fill(
             child: const CustomPaint(painter: _MetricBubblePainter()),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(14, 15, 14, 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: 39,
-                      height: 39,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color: Colors.white.withValues(alpha: .16),
-                        border: Border.all(color: Colors.white.withValues(alpha: .25)),
-                      ),
-                      alignment: Alignment.center,
-                      child: AppIcon(icon, size: 23, color: Colors.white),
+          Positioned.fill(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: Colors.white.withValues(alpha: .16),
+                      border: Border.all(color: Colors.white.withValues(alpha: .25)),
                     ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: FittedBox(
-                        alignment: Alignment.centerLeft,
-                        fit: BoxFit.scaleDown,
-                        child: Text(label, maxLines: 1, style: const TextStyle(
-                          fontFamily: 'Arial', fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white,
-                        )),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 7),
-                Padding(
-                  padding: const EdgeInsets.only(left: 20),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: FittedBox(
-                      alignment: Alignment.centerLeft,
-                      fit: BoxFit.scaleDown,
-                      child: Text(amount, maxLines: 1, style: const TextStyle(
-                        fontSize: 23, fontWeight: FontWeight.w800, color: Colors.white,
-                        letterSpacing: -.4,
-                      )),
+                    alignment: Alignment.center,
+                    child: AppIcon(icon, size: 30, color: Colors.white),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        FittedBox(
+                          alignment: Alignment.centerLeft,
+                          fit: BoxFit.scaleDown,
+                          child: Text(label, maxLines: 1, style: const TextStyle(
+                            fontFamily: 'Arial', fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white,
+                          )),
+                        ),
+                        const SizedBox(height: 7),
+                        FittedBox(
+                          alignment: Alignment.centerLeft,
+                          fit: BoxFit.scaleDown,
+                          child: Text(amount, maxLines: 1, style: const TextStyle(
+                            fontSize: 23, fontWeight: FontWeight.w800, color: Colors.white,
+                            letterSpacing: -.4,
+                          )),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
