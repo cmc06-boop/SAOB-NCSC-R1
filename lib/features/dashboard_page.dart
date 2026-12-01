@@ -1157,6 +1157,7 @@ class _DashboardMetricCard extends StatelessWidget {
                             fontFamily: 'Arial', height: 1.0, fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white,
                           )),
                         ),
+                        const SizedBox(height: 3),
                         FittedBox(
                           alignment: Alignment.centerLeft,
                           fit: BoxFit.scaleDown,
