@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -1118,13 +1119,38 @@ String friendlyError(Object error) => error is FinanceError
     ? error.message
     : 'The operation could not be completed. Close any other copy of the app and try again.';
 
+/// Keep the dialog crisp while gently blurring the page behind it.
+Future<T?> showSoftDialog<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+  bool barrierDismissible = true,
+}) => showDialog<T>(
+  context: context,
+  barrierDismissible: barrierDismissible,
+  barrierColor: const Color(0x40000000),
+  builder: (dialogContext) => Stack(
+    fit: StackFit.expand,
+    children: [
+      Positioned.fill(
+        child: IgnorePointer(
+          child: BackdropFilter(
+            filter: ui.ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+            child: const SizedBox.expand(),
+          ),
+        ),
+      ),
+      builder(dialogContext),
+    ],
+  ),
+);
+
 Future<bool> confirm(
   BuildContext context,
   String title,
   String detail, {
   String confirmLabel = 'Confirm',
 }) async =>
-    await showDialog<bool>(
+    await showSoftDialog<bool>(
       context: context,
       builder: (ctx) => title.trim().toLowerCase().startsWith('delete')
           ? CompactConfirmationDialog(
