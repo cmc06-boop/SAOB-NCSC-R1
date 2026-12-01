@@ -1223,9 +1223,12 @@ class CompactConfirmationDialog extends StatelessWidget {
       alignment: Alignment.center,
       backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
-      elevation: 0,
+      elevation: 8,
+      shadowColor: const Color(0x30061c52),
       insetPadding: const EdgeInsets.all(20),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      shape: const GradientDialogBorder(
+        borderRadius: BorderRadius.all(Radius.circular(24)),
+      ),
       clipBehavior: Clip.antiAlias,
       child: Container(
         key: surfaceKey,
