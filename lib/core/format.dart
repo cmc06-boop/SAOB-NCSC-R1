@@ -1,7 +1,7 @@
 import 'package:intl/intl.dart';
 
 const windowTitle =
-    'National Commission of Senior Citizens Region I | Budget and Finance System';
+    'SAOB Management System';
 const productTitle =
     'Statement of Allotments, Obligations, and Balances System';
 
