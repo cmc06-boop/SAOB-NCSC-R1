@@ -43,7 +43,7 @@ class _ReferenceManagementPageState extends State<_ReferenceManagementPage> {
   bool get refs => widget.references;
   String query = '';
   Future<void> editProgram([Program? program]) async {
-    await showDialog<void>(
+    await showSoftDialog<void>(
       context: context,
       builder: (ctx) => ReferenceEditor(
         store: widget.store,
