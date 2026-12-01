@@ -1145,7 +1145,33 @@ class _DashboardMetricCard extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Container(
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        FittedBox(
+                          alignment: Alignment.centerLeft,
+                          fit: BoxFit.scaleDown,
+                          child: Text(label, maxLines: 1, style: const TextStyle(
+                            fontFamily: 'Arial', height: 1.0, fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white,
+                          )),
+                        ),
+                        FittedBox(
+                          alignment: Alignment.centerLeft,
+                          fit: BoxFit.scaleDown,
+                          child: Text(amount, maxLines: 1, softWrap: false, style: const TextStyle(
+                            height: 1.0, fontSize: 23, fontWeight: FontWeight.w800, color: Colors.white,
+                            letterSpacing: -.4,
+                          )),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: Container(
                     width: 44,
                     height: 44,
                     decoration: BoxDecoration(
@@ -1156,30 +1182,6 @@ class _DashboardMetricCard extends StatelessWidget {
                     alignment: Alignment.center,
                     child: AppIcon(icon, size: 26, color: Colors.white),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        FittedBox(
-                          alignment: Alignment.centerLeft,
-                          fit: BoxFit.scaleDown,
-                          child: Text(label, maxLines: 1, style: const TextStyle(
-                            fontFamily: 'Arial', fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white,
-                          )),
-                        ),
-                        const SizedBox(height: 2),
-                        FittedBox(
-                          alignment: Alignment.centerLeft,
-                          fit: BoxFit.scaleDown,
-                          child: Text(amount, maxLines: 1, softWrap: false, style: const TextStyle(
-                            fontSize: 23, fontWeight: FontWeight.w800, color: Colors.white,
-                            letterSpacing: -.4,
-                          )),
-                        ),
-                      ],
-                    ),
                   ),
                 ],
               ),
