@@ -26,7 +26,7 @@ class _BudgetPageState extends State<BudgetPage> {
         (record != null && record.year != manilaNow().year)) {
       return;
     }
-    await showDialog<void>(
+    await showSoftDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => RecordEditor(
@@ -146,7 +146,7 @@ class _BudgetPageState extends State<BudgetPage> {
                 ),
                 onPressed: canEncode ? () {
                   if (year != manilaNow().year) return;
-                  showDialog<void>(
+                  showSoftDialog<void>(
                     context: context,
                     barrierDismissible: false,
                     builder: (_) => ExcelImportDialog(store: widget.store, year: year),
