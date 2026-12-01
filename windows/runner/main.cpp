@@ -27,7 +27,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 720);
-  if (!window.Create(L"National Commission of Senior Citizens Region I | Budget and Finance System", origin, size)) {
+  if (!window.Create(L"SAOB Management System", origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);
