@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -1135,7 +1134,7 @@ String friendlyError(Object error) => error is FinanceError
     ? error.message
     : 'The operation could not be completed. Close any other copy of the app and try again.';
 
-/// Keep the dialog crisp while gently blurring the page behind it.
+/// Show a modal with a dimmed, unblurred background.
 Future<T?> showSoftDialog<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -1144,20 +1143,7 @@ Future<T?> showSoftDialog<T>({
   context: context,
   barrierDismissible: barrierDismissible,
   barrierColor: const Color(0x40000000),
-  builder: (dialogContext) => Stack(
-    fit: StackFit.expand,
-    children: [
-      Positioned.fill(
-        child: IgnorePointer(
-          child: BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: 0.8, sigmaY: 0.8),
-            child: const SizedBox.expand(),
-          ),
-        ),
-      ),
-      builder(dialogContext),
-    ],
-  ),
+  builder: builder,
 );
 
 Future<bool> confirm(
@@ -1269,7 +1255,7 @@ class CompactConfirmationDialog extends StatelessWidget {
       elevation: 8,
       shadowColor: const Color(0x30061c52),
       insetPadding: const EdgeInsets.all(20),
-      shape: const GradientDialogBorder(
+      shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(24)),
       ),
       clipBehavior: Clip.antiAlias,
