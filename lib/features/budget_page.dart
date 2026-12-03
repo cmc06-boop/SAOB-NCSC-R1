@@ -636,7 +636,7 @@ class _RecordEditorState extends State<RecordEditor> {
     );
     return PopScope(
       canPop: false,
-      child: Dialog(
+      child: frostedDialog(
         key: const ValueKey('budget-record-dialog'),
         alignment: Alignment.center,
         insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 32),
