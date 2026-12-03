@@ -124,8 +124,8 @@ class _BackupDialogState extends State<BackupDialog> {
     final last = DateTime.tryParse(widget.store.lastBackup ?? '');
     return PopScope(
       canPop: !_busy,
-      child: FrostedAlertDialog(
-        backgroundColor: dialogGlass,
+      child: AlertDialog(
+        backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
         title: Row(
           children: [
