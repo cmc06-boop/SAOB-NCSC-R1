@@ -684,7 +684,7 @@ void main() {
     await tester.pumpWidget(FinanceApp(store: store));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('admin-setup-card')), findsOneWidget);
-    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byWidgetPredicate((widget) => widget is AlertDialog), findsNothing);
     expect(find.text('Admin Account Setup'), findsOneWidget);
     expect(find.byKey(const ValueKey('login-submit')), findsNothing);
     for (final field in ['name', 'username', 'password', 'confirm']) {
@@ -721,14 +721,14 @@ void main() {
     expect(find.text('My Account'), findsNothing);
     await tester.tap(find.byKey(const ValueKey('nav-account')));
     await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) => widget is AlertDialog), findsOneWidget);
     // Target the dialog heading itself, not the sidebar's profile labels.
     final accountTitle = find.byKey(const ValueKey('account-title'));
     expect(accountTitle, findsOneWidget);
     expect(tester.widget<Text>(accountTitle).textAlign, TextAlign.center);
     expect(
       (tester.getCenter(accountTitle).dx -
-              tester.getCenter(find.byType(AlertDialog)).dx)
+              tester.getCenter(find.byWidgetPredicate((widget) => widget is AlertDialog)).dx)
           .abs(),
       lessThan(8),
     );
@@ -770,7 +770,7 @@ void main() {
     expect(find.byKey(const ValueKey('account-cancel')), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'Save'), findsOneWidget);
     expect(
-      tester.widget<AlertDialog>(find.byType(AlertDialog)).actionsAlignment,
+      tester.widget<AlertDialog>(find.byWidgetPredicate((widget) => widget is AlertDialog)).actionsAlignment,
       MainAxisAlignment.end,
     );
     expect(
@@ -814,7 +814,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('account-save')));
     await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) => widget is AlertDialog), findsOneWidget);
     expect(find.byKey(const ValueKey('account-error')), findsOneWidget);
     expect(find.textContaining('at least 12 characters'), findsOneWidget);
     expect(store.user!.name, 'Finance AO');
@@ -833,7 +833,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('account-save')));
     await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byWidgetPredicate((widget) => widget is AlertDialog), findsNothing);
     expect(store.user!.name, 'New Finance Officer');
     expect(
       store.db.rows('SELECT name FROM users').single['name'],
@@ -858,7 +858,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('account-cancel')));
     await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byWidgetPredicate((widget) => widget is AlertDialog), findsNothing);
     expect(store.user!.name, 'Finance AO');
     expect(
       store.db.rows('SELECT name FROM users').single['name'],
@@ -879,13 +879,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-account')));
     await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) => widget is AlertDialog), findsOneWidget);
     expect(find.byKey(const ValueKey('sidebar-account-name')), findsNothing);
     expect(find.byKey(const ValueKey('sidebar-account-username')), findsNothing);
     expect(find.byKey(const ValueKey('account-save')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('account-close')));
     await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byWidgetPredicate((widget) => widget is AlertDialog), findsNothing);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
@@ -905,7 +905,7 @@ void main() {
 
     final dialog = find.byKey(const ValueKey('logout-dialog'));
     expect(dialog, findsOneWidget);
-    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byWidgetPredicate((widget) => widget is AlertDialog), findsNothing);
     expect(find.text('Log Out?'), findsOneWidget);
     expect(find.text('Are you sure you want to log out?'), findsOneWidget);
     expect(find.descendant(of: dialog, matching: appIcon('log-out')), findsOneWidget);
@@ -967,7 +967,7 @@ void main() {
     await tester.tap(find.text('Add Program'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) => widget is AlertDialog), findsOneWidget);
     expect(find.byKey(const ValueKey('reference-editor-close')), findsOneWidget);
     expect(find.byKey(const ValueKey('reference-editor-code')), findsOneWidget);
     expect(find.byKey(const ValueKey('reference-editor-name')), findsOneWidget);
@@ -985,10 +985,10 @@ void main() {
     expect(nameField.controller?.text, isEmpty);
     expect(find.byKey(const ValueKey('reference-editor-cancel')), findsOneWidget);
     expect(find.byKey(const ValueKey('reference-editor-save')), findsOneWidget);
-    final programDialog = tester.widget<AlertDialog>(find.byType(AlertDialog));
+    final programDialog = tester.widget<AlertDialog>(find.byWidgetPredicate((widget) => widget is AlertDialog));
     expect(programDialog.actionsAlignment, MainAxisAlignment.end);
     final dialogTitle = find.descendant(
-      of: find.byType(AlertDialog),
+      of: find.byWidgetPredicate((widget) => widget is AlertDialog),
       matching: find.text('Add Program'),
     );
     expect(tester.widget<Text>(dialogTitle).textAlign, TextAlign.center);
@@ -1007,13 +1007,13 @@ void main() {
     // Close without saving, then reopen to validate and save.
     await tester.tap(find.byKey(const ValueKey('reference-editor-close')));
     await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byWidgetPredicate((widget) => widget is AlertDialog), findsNothing);
     await tester.tap(find.text('Add Program'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('reference-editor-save')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('reference-editor-error')), findsOneWidget);
-    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) => widget is AlertDialog), findsOneWidget);
     await tester.enterText(
       find.byKey(const ValueKey('reference-editor-code')),
       'TESTP',
@@ -1024,7 +1024,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('reference-editor-save')));
     await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byWidgetPredicate((widget) => widget is AlertDialog), findsNothing);
     expect(store.programs.any((p) => p.code == 'TESTP'), isTrue);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
