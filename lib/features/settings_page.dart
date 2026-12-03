@@ -471,7 +471,7 @@ class _ReferenceEditorState extends State<ReferenceEditor> {
           ],
         );
 
-    return AlertDialog(
+    return FrostedAlertDialog(
       backgroundColor: dialogGlass,
       surfaceTintColor: Colors.transparent,
       titlePadding: const EdgeInsets.fromLTRB(24, 16, 16, 8),
