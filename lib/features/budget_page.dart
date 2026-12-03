@@ -639,17 +639,18 @@ class _RecordEditorState extends State<RecordEditor> {
       child: Dialog(
         key: const ValueKey('budget-record-dialog'),
         alignment: Alignment.center,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 32),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 40),
         child: ConstrainedBox(
           key: const ValueKey('budget-record-dialog-size'),
-          constraints: const BoxConstraints(maxWidth: 660, minHeight: 500),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
-                child: Stack(
+          constraints: const BoxConstraints(maxWidth: 640, minHeight: 500),
+          child: SingleChildScrollView(
+            key: const ValueKey('budget-record-dialog-scroll'),
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Stack(
                   alignment: Alignment.center,
                   children: [
                     Text(
@@ -670,186 +671,175 @@ class _RecordEditorState extends State<RecordEditor> {
                     ),
                   ],
                 ),
-              ),
-              Flexible(
-                child: SingleChildScrollView(
-                  key: const ValueKey('budget-record-dialog-scroll'),
-                  padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _AlignedRecordColumns(
-                        identity: columnFields([
-                          field(
-                            'Fiscal Year *',
-                            yearField,
-                            readOnly: true,
-                            boxKey: _inputKey,
-                          ),
-                          SelectField(
-                            label: 'Program *',
-                            labelStyle: _recordEditorLabelStyle,
-                            arrowRightPadding: 0,
-                            arrowShiftRight: 9,
-                            value: program,
-                            dense: true,
-                            width: double.infinity,
-                            items: [
-                              for (final p in programs)
-                                (p.code, p.code),
-                            ],
-                            onChanged: (v) => setState(() => program = v),
-                          ),
-                          field(
-                            'UACS Code *',
-                            code,
-                            digitsOnly: true,
-                            focusNode: codeFocus,
-                            hint: 'e.g. 5020101000',
-                            suffix: PopupMenuButton<String>(
-                              tooltip: 'Choose an existing UACS Code',
-                              position: PopupMenuPosition.under,
-                              constraints: const BoxConstraints(
-                                minWidth: 320,
-                                maxWidth: 440,
-                                maxHeight: 320,
-                              ),
-                              onSelected: (selected) => setState(() {
-                                code.text = selected;
-                                name.text = availableUacs[selected]!;
-                                _fieldErrors.remove(code);
-                                _fieldErrors.remove(name);
-                                error = null;
-                              }),
-                              itemBuilder: (context) => [
-                                if (availableUacs.isEmpty)
-                                  const PopupMenuItem<String>(
-                                    enabled: false,
-                                    child: Text('No existing UACS Codes'),
-                                  ),
-                                for (final ref in availableUacs.entries)
-                                  PopupMenuItem<String>(
-                                    value: ref.key,
-                                    child: Text(
-                                      '${displayCode(ref.key)} - ${ref.value}',
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                              ],
-                              child: const SizedBox(
-                                width: 36,
-                                height: 24,
-                                child: Center(
-                                  child: AppIcon(
-                                    'chevron-down',
-                                    size: 18,
-                                    color: muted,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          field(
-                            'Expense (UACS Name) *',
-                            name,
-                            focusNode: nameFocus,
-                            hint: 'e.g. Traveling Expenses - Local',
-                          ),
-                        ]),
-                        amounts: columnFields([
-                          field(
-                            'Allotment',
-                            allotment,
-                            amount: true,
-                            focusNode: allotmentFocus,
-                          ),
-                          field(
-                            'Obligation',
-                            obligation,
-                            amount: true,
-                            focusNode: obligationFocus,
-                          ),
-                          field(
-                            'Disbursement',
-                            disbursement,
-                            amount: true,
-                            focusNode: disbursementFocus,
-                          ),
-                        ]),
-                        remarks: remarks,
-                        remarksFocus: remarksFocus,
-                        showRemarksHint:
-                            remarks.text.isEmpty &&
-                            !_focused.contains(remarksFocus),
-                        summary: Container(
-                          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                          decoration: BoxDecoration(
-                            color: const Color(0xffe7f0fb),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.max,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                'Calculated Values\n(Automatic)',
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  height: 1.2,
-                                  fontWeight: FontWeight.w700,
-                                  color: blue,
-                                ),
-                              ),
-                              const SizedBox(height: 14),
-                              metric('Obligation Rate', rate(o, a)),
-                              const SizedBox(height: 12),
-                              metric('Balance', money(a - o)),
-                              const SizedBox(height: 12),
-                              metric('Disbursement Rate', rate(d, o)),
-                            ],
-                          ),
+                const SizedBox(height: 16),
+                _AlignedRecordColumns(
+                  identity: columnFields([
+                    field(
+                      'Fiscal Year *',
+                      yearField,
+                      readOnly: true,
+                      boxKey: _inputKey,
+                    ),
+                    SelectField(
+                      label: 'Program *',
+                      labelStyle: _recordEditorLabelStyle,
+                      arrowRightPadding: 0,
+                      arrowShiftRight: 9,
+                      value: program,
+                      dense: true,
+                      width: double.infinity,
+                      items: [
+                        for (final p in programs)
+                          (p.code, p.code),
+                      ],
+                      onChanged: (v) => setState(() => program = v),
+                    ),
+                    field(
+                      'UACS Code *',
+                      code,
+                      digitsOnly: true,
+                      focusNode: codeFocus,
+                      hint: 'e.g. 5020101000',
+                      suffix: PopupMenuButton<String>(
+                        tooltip: 'Choose an existing UACS Code',
+                        position: PopupMenuPosition.under,
+                        constraints: const BoxConstraints(
+                          minWidth: 320,
+                          maxWidth: 440,
+                          maxHeight: 320,
                         ),
-                      ),
-                      if (error != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 14),
-                          child: Text(error!, style: const TextStyle(color: red)),
-                        ),
-                      const SizedBox(height: 20),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          HoverScaleButton(
-                            enabled: true,
-                            child: TextButton(
-                              style: dialogCancelStyle(),
-                              onPressed: () => Navigator.pop(context),
-                              child: const Text('Cancel'),
+                        onSelected: (selected) => setState(() {
+                          code.text = selected;
+                          name.text = availableUacs[selected]!;
+                          _fieldErrors.remove(code);
+                          _fieldErrors.remove(name);
+                          error = null;
+                        }),
+                        itemBuilder: (context) => [
+                          if (availableUacs.isEmpty)
+                            const PopupMenuItem<String>(
+                              enabled: false,
+                              child: Text('No existing UACS Codes'),
                             ),
-                          ),
-                          const SizedBox(width: 8),
-                          HoverScaleButton(
-                            enabled: program.isNotEmpty,
-                            child: SizedBox(
-                              width: 88,
-                              height: 40,
-                              child: FilledButton(
-                                style: dialogPrimaryStyle(),
-                                onPressed: program.isEmpty ? null : save,
-                                child: Text(widget.record == null ? 'Add' : 'Save'),
+                          for (final ref in availableUacs.entries)
+                            PopupMenuItem<String>(
+                              value: ref.key,
+                              child: Text(
+                                '${displayCode(ref.key)} - ${ref.value}',
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                          ),
                         ],
+                        child: const SizedBox(
+                          width: 36,
+                          height: 24,
+                          child: Center(
+                            child: AppIcon(
+                              'chevron-down',
+                              size: 18,
+                              color: muted,
+                            ),
+                          ),
+                        ),
                       ),
-                    ],
+                    ),
+                    field(
+                      'Expense (UACS Name) *',
+                      name,
+                      focusNode: nameFocus,
+                      hint: 'e.g. Traveling Expenses - Local',
+                    ),
+                  ]),
+                  amounts: columnFields([
+                    field(
+                      'Allotment',
+                      allotment,
+                      amount: true,
+                      focusNode: allotmentFocus,
+                    ),
+                    field(
+                      'Obligation',
+                      obligation,
+                      amount: true,
+                      focusNode: obligationFocus,
+                    ),
+                    field(
+                      'Disbursement',
+                      disbursement,
+                      amount: true,
+                      focusNode: disbursementFocus,
+                    ),
+                  ]),
+                  remarks: remarks,
+                  remarksFocus: remarksFocus,
+                  showRemarksHint:
+                      remarks.text.isEmpty &&
+                      !_focused.contains(remarksFocus),
+                  summary: Container(
+                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xffe7f0fb),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Calculated Values\n(Automatic)',
+                          style: TextStyle(
+                            fontSize: 15,
+                            height: 1.2,
+                            fontWeight: FontWeight.w700,
+                            color: blue,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        metric('Obligation Rate', rate(o, a)),
+                        const SizedBox(height: 12),
+                        metric('Balance', money(a - o)),
+                        const SizedBox(height: 12),
+                        metric('Disbursement Rate', rate(d, o)),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+                if (error != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 14),
+                    child: Text(error!, style: const TextStyle(color: red)),
+                  ),
+                const SizedBox(height: 20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    HoverScaleButton(
+                      enabled: true,
+                      child: TextButton(
+                        style: dialogCancelStyle(),
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('Cancel'),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    HoverScaleButton(
+                      enabled: program.isNotEmpty,
+                      child: SizedBox(
+                        width: 88,
+                        height: 40,
+                        child: FilledButton(
+                          style: dialogPrimaryStyle(),
+                          onPressed: program.isEmpty ? null : save,
+                          child: Text(widget.record == null ? 'Add' : 'Save'),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
