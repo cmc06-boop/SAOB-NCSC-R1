@@ -330,13 +330,7 @@ class _ExcelImportDialogState extends State<ExcelImportDialog> {
                       enabled: !_session.busy && _session.hasSelection,
                       child: FilledButton(
                         key: const ValueKey('budget-import-save'),
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size(88, 40),
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                        ),
+                        style: dialogPrimaryStyle(),
                         onPressed: _session.busy || !_session.hasSelection
                             ? null
                             : () => _session.saveSelection(context),
