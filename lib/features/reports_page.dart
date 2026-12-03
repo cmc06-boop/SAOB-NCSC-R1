@@ -451,12 +451,9 @@ class _ReportsPageState extends State<ReportsPage> {
         ),
       ],
     );
-    return LayoutBuilder(
-      builder: (context, viewport) => SingleChildScrollView(
-        key: const ValueKey('reports-page-scroll'),
-        primary: false,
-        padding: const EdgeInsets.fromLTRB(28, 18, 28, 14),
-        child: Column(
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(28, 16, 28, 10),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           LayoutBuilder(
@@ -493,52 +490,45 @@ class _ReportsPageState extends State<ReportsPage> {
                   ),
           ),
           const SizedBox(height: 12),
-          LayoutBuilder(
-            builder: (context, c) {
-              // Keep the wide layout compact enough for desktop windows;
-              // narrower or shorter viewports scroll the complete page.
-              final panelHeight = c.maxWidth >= 900
-                  ? (viewport.maxHeight - (viewport.maxWidth >= 1036 ? 360 : 400)).clamp(282.0, 870.0).toDouble()
-                  : 350.0;
-              final summary = _SummaryCard(
-                totals: totals,
-                expand: true,
-              );
-              final chart = _UtilizationChart(
-                year: year,
-                records: records,
-                expand: true,
-              );
-              if (c.maxWidth < 900) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SizedBox(height: panelHeight, child: chart),
-                    const SizedBox(height: 16),
-                    SizedBox(height: panelHeight, child: summary),
-                  ],
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, c) {
+                final summary = _SummaryCard(
+                  totals: totals,
+                  expand: true,
                 );
-              }
-              return SizedBox(
-                height: panelHeight,
-                child: Row(
+                final chart = _UtilizationChart(
+                  year: year,
+                  records: records,
+                  expand: true,
+                );
+                if (c.maxWidth < 900) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: chart),
+                      const SizedBox(height: 16),
+                      Expanded(child: summary),
+                    ],
+                  );
+                }
+                return Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(child: chart),
                     const SizedBox(width: 16),
                     SizedBox(width: 360, child: summary),
                   ],
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           _HistoryCard(
             key: ValueKey('report-history-$year-$program'),
             history: history,
           ),
         ],
-        ),
       ),
     );
   }
@@ -1139,8 +1129,6 @@ class _UtilizationChartState extends State<_UtilizationChart> {
         children: [
           Row(
             children: [
-              const AppIcon('chart-no-axes-column-increasing', color: blue, size: 22),
-              const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   byRecord
@@ -1149,8 +1137,9 @@ class _UtilizationChartState extends State<_UtilizationChart> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: navy,
                   ),
                 ),
               ),
@@ -1623,15 +1612,13 @@ class _SummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Row(
-            children: [
-              AppIcon('clipboard-list', color: blue, size: 20),
-              SizedBox(width: 8),
-              Text(
-                'Summary',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-              ),
-            ],
+          const Text(
+            'Summary',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              color: navy,
+            ),
           ),
           const SizedBox(height: 8),
           if (expand) Expanded(child: table) else table,
@@ -1732,15 +1719,13 @@ class _HistoryCardState extends State<_HistoryCard> {
         children: [
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 12),
-            child: Row(
-              children: [
-                AppIcon('file-text', color: blue, size: 20),
-                SizedBox(width: 8),
-                Text(
-                  'Generated Reports',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                ),
-              ],
+            child: Text(
+              'Generated Reports',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: navy,
+              ),
             ),
           ),
           Padding(

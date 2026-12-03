@@ -270,7 +270,7 @@ class _AppShellState extends State<AppShell> {
                                       children: [
                                         const SizedBox(width: 3),
                                         SizedBox(width: expanded ? 10 : 0),
-                                        const Icon(Icons.backup_outlined, color: Colors.white, size: 18),
+                                        const AppIcon('backup', color: Colors.white, size: 18),
                                         if (expanded) ...[
                                           const SizedBox(width: 12),
                                           Expanded(child: Text('Backup & Restore', style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: _backupOpen ? FontWeight.w700 : FontWeight.w500))),

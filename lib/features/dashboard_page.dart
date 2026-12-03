@@ -765,7 +765,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 ('Total Allotment', 'savings'),
                 ('Total Obligation', 'receipt-long'),
                 ('Total Disbursement', 'payments'),
-                ('Remaining Balance', 'wallet'),
+                ('Remaining Balance', 'balance'),
               ];
               final amounts = [
                 t.allotment,
