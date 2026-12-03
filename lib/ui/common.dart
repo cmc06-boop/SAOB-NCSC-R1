@@ -192,11 +192,27 @@ ButtonStyle dialogCancelStyle() => TextButton.styleFrom(
   backgroundColor: const Color(0xffe9e9eb),
   foregroundColor: ink,
   minimumSize: const Size(88, 40),
+  maximumSize: const Size(double.infinity, 40),
+  visualDensity: VisualDensity.standard,
   padding: const EdgeInsets.symmetric(horizontal: 16),
   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
   textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
 ).copyWith(overlayColor: buttonInteraction(navy));
+
+/// Match the visible height and typography of the dialog Cancel button.
+ButtonStyle dialogPrimaryStyle({Color? backgroundColor, Color? foregroundColor}) =>
+    FilledButton.styleFrom(
+      backgroundColor: backgroundColor,
+      foregroundColor: foregroundColor,
+      minimumSize: const Size(88, 40),
+      maximumSize: const Size(double.infinity, 40),
+      visualDensity: VisualDensity.standard,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+    );
 
 class Panel extends StatelessWidget {
   const Panel({super.key, required this.child, this.padding = 20});
@@ -1212,6 +1228,7 @@ Future<bool> confirm(
             enabled: confirmLabel == 'Delete' || confirmLabel == 'Logout',
             child: FilledButton(
               key: const ValueKey('confirm-accept'),
+              style: dialogPrimaryStyle(),
               onPressed: () => Navigator.pop(ctx, true),
               child: Text(confirmLabel),
             ),
@@ -1325,14 +1342,7 @@ class CompactConfirmationDialog extends StatelessWidget {
                               child: TextButton(
                                 key: cancelKey,
                                 onPressed: () => Navigator.pop(context, false),
-                                style: TextButton.styleFrom(
-                                  backgroundColor: const Color(0xffe9e9eb),
-                                  foregroundColor: ink,
-                                  overlayColor: navy.withValues(alpha: 0.20),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                ),
+                                style: dialogCancelStyle(),
                                 child: const Text('Cancel',
                                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
                               ),
@@ -1348,12 +1358,9 @@ class CompactConfirmationDialog extends StatelessWidget {
                               child: FilledButton(
                                 key: acceptKey,
                                 onPressed: () => Navigator.pop(context, true),
-                                style: FilledButton.styleFrom(
+                                style: dialogPrimaryStyle(
                                   backgroundColor: accent,
                                   foregroundColor: Colors.white,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
                                 ),
                                 child: Text(confirmLabel,
                                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
