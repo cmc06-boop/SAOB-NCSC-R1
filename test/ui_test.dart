@@ -7,6 +7,7 @@ import 'package:ncsc_region1_finance/data/models.dart';
 import 'package:ncsc_region1_finance/data/report_summary.dart';
 import 'package:ncsc_region1_finance/main.dart';
 import 'package:ncsc_region1_finance/ui/common.dart';
+import 'package:ncsc_region1_finance/ui/theme.dart' show dialogGlass;
 import 'package:ncsc_region1_finance/ui/app_icon.dart';
 
 void main() {
@@ -919,7 +920,7 @@ void main() {
     );
     final decoration = surface.decoration as BoxDecoration;
     expect(decoration.gradient, isNull);
-    expect(decoration.color, Colors.white);
+    expect(decoration.color, dialogGlass);
     expect(tester.widget<Text>(find.text('Log Out?')).textAlign,
         TextAlign.center);
     expect(
