@@ -541,6 +541,7 @@ class _ReferenceEditorState extends State<ReferenceEditor> {
       actionsAlignment: MainAxisAlignment.end,
       actions: [
         SizedBox(
+          width: 88,
           height: 40,
           child: HoverScaleButton(
             enabled: true,
@@ -553,6 +554,7 @@ class _ReferenceEditorState extends State<ReferenceEditor> {
           ),
         ),
         SizedBox(
+          width: 88,
           height: 40,
           child: HoverScaleButton(
             enabled: true,
@@ -566,7 +568,9 @@ class _ReferenceEditorState extends State<ReferenceEditor> {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
               onPressed: save,
-              child: const Text('Save'),
+              child: Text(
+                widget.isProgram && widget.program == null ? 'Add' : 'Save',
+              ),
             ),
           ),
         ),
