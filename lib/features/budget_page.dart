@@ -826,16 +826,14 @@ class _RecordEditorState extends State<RecordEditor> {
                     const SizedBox(width: 8),
                     HoverScaleButton(
                       enabled: program.isNotEmpty,
-                      child: FilledButton(
-                        style: FilledButton.styleFrom(
-                          fixedSize: const Size(88, 40),
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      child: SizedBox(
+                        width: 88,
+                        height: 40,
+                        child: FilledButton(
+                          style: dialogPrimaryStyle(),
+                          onPressed: program.isEmpty ? null : save,
+                          child: Text(widget.record == null ? 'Add' : 'Save'),
                         ),
-                        onPressed: program.isEmpty ? null : save,
-                        child: Text(widget.record == null ? 'Add' : 'Save'),
                       ),
                     ),
                   ],
