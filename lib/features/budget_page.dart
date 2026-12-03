@@ -312,8 +312,7 @@ class _RecordEditorState extends State<RecordEditor> {
     );
   }
 
-  final _inputKey = GlobalKey();
-  double? _inputHeight;
+  static const double _inputHeight = 45;
 
   void _bindFocus(FocusNode node) {
     node.addListener(() {
@@ -322,12 +321,6 @@ class _RecordEditorState extends State<RecordEditor> {
       final changed = on ? _focused.add(node) : _focused.remove(node);
       if (changed) setState(() {});
     });
-  }
-
-  void _matchInputHeight() {
-    final height = _inputKey.currentContext?.size?.height;
-    if (!mounted || height == null || height == _inputHeight) return;
-    setState(() => _inputHeight = height);
   }
 
   @override
@@ -541,7 +534,7 @@ class _RecordEditorState extends State<RecordEditor> {
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 12,
-          vertical: 12,
+          vertical: 9,
         ),
         hintText: showHint ? (amount ? '₱  0.00' : hint) : null,
         hintStyle: const TextStyle(color: Color(0xff9aabbf), fontSize: 13),
@@ -597,7 +590,6 @@ class _RecordEditorState extends State<RecordEditor> {
 
   @override
   Widget build(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) => _matchInputHeight());
     final a = parseCents(allotment.text) ?? 0,
         o = parseCents(obligation.text) ?? 0,
         d = parseCents(disbursement.text) ?? 0;
@@ -678,7 +670,6 @@ class _RecordEditorState extends State<RecordEditor> {
                       'Fiscal Year *',
                       yearField,
                       readOnly: true,
-                      boxKey: _inputKey,
                     ),
                     SelectField(
                       label: 'Program *',
@@ -687,6 +678,7 @@ class _RecordEditorState extends State<RecordEditor> {
                       arrowShiftRight: 9,
                       value: program,
                       dense: true,
+                      fieldHeight: _inputHeight,
                       width: double.infinity,
                       items: [
                         for (final p in programs)
