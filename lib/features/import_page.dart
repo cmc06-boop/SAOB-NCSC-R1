@@ -338,7 +338,7 @@ class _ExcelImportDialogState extends State<ExcelImportDialog> {
                         onPressed: _session.busy || !_session.hasSelection
                             ? null
                             : () => _session.saveSelection(context),
-                        child: Text(_session.busy ? 'Importing…' : 'Save'),
+                        child: Text(_session.busy ? 'Importing…' : 'Import'),
                       ),
                     ),
                   ),
