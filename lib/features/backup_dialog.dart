@@ -30,13 +30,19 @@ class _BackupDialogState extends State<BackupDialog> {
     setState(() { _busy = true; _error = null; _message = null; });
     try {
       final folder = await getDirectoryPath(confirmButtonText: 'Save here');
-      if (!mounted || folder == null) return;
+      if (!mounted || folder == null) {
+        return;
+      }
       final result = widget.store.createBackup(folder);
       setState(() => _message = 'Backup saved to $result');
     } catch (_) {
-      if (mounted) setState(() => _error = 'Backup failed. Check the destination and available disk space.');
+      if (mounted) {
+        setState(() => _error = 'Backup failed. Check the destination and available disk space.');
+      }
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() => _busy = false);
+      }
     }
   }
 
@@ -46,25 +52,37 @@ class _BackupDialogState extends State<BackupDialog> {
       final file = await openFile(acceptedTypeGroups: [
         const XTypeGroup(label: 'NCSC database backup', extensions: ['db']),
       ]);
-      if (!mounted || file == null) return;
+      if (!mounted || file == null) {
+        return;
+      }
       setState(() { _source = file.path; _password.clear(); });
     } catch (_) {
-      if (mounted) setState(() => _error = 'Unable to select the backup file.');
+      if (mounted) {
+        setState(() => _error = 'Unable to select the backup file.');
+      }
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() => _busy = false);
+      }
     }
   }
 
   Future<void> _restore() async {
-    if (_source == null || _password.text.isEmpty) return;
+    if (_source == null || _password.text.isEmpty) {
+      return;
+    }
     setState(() { _busy = true; _error = null; });
     try {
       final safety = await widget.store.restoreBackup(_source!, _password.text);
-      if (!mounted) return;
+      if (!mounted) {
+        return;
+      }
       setState(() => _busy = false);
       Navigator.of(context).pop(safety);
     } catch (e) {
-      if (mounted) setState(() { _error = friendlyError(e); _busy = false; });
+      if (mounted) {
+        setState(() { _error = friendlyError(e); _busy = false; });
+      }
     }
   }
 
