@@ -257,6 +257,7 @@ class _AccountDialogState extends State<AccountDialog> {
                   enabled: !_saving,
                   child: FilledButton(
                     key: const ValueKey('account-save'),
+                    style: dialogPrimaryStyle(),
                     onPressed: _saving ? null : _saveChanges,
                     child: const Text('Save'),
                   ),
