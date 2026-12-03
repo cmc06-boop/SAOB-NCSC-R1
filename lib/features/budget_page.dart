@@ -818,7 +818,10 @@ class _RecordEditorState extends State<RecordEditor> {
                     HoverScaleButton(
                       enabled: true,
                       child: TextButton(
-                        style: dialogCancelStyle(),
+                        style: dialogCancelStyle().copyWith(
+                          minimumSize: const WidgetStatePropertyAll(Size(88, 36)),
+                          maximumSize: const WidgetStatePropertyAll(Size(double.infinity, 36)),
+                        ),
                         onPressed: () => Navigator.pop(context),
                         child: const Text('Cancel'),
                       ),
@@ -828,9 +831,12 @@ class _RecordEditorState extends State<RecordEditor> {
                       enabled: program.isNotEmpty,
                       child: SizedBox(
                         width: 88,
-                        height: 40,
+                        height: 36,
                         child: FilledButton(
-                          style: dialogPrimaryStyle(),
+                          style: dialogPrimaryStyle().copyWith(
+                            minimumSize: const WidgetStatePropertyAll(Size(88, 36)),
+                            maximumSize: const WidgetStatePropertyAll(Size(double.infinity, 36)),
+                          ),
                           onPressed: program.isEmpty ? null : save,
                           child: Text(widget.record == null ? 'Add' : 'Save'),
                         ),
