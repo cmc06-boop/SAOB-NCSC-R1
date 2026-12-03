@@ -244,7 +244,7 @@ class _DashboardPageState extends State<DashboardPage> {
         final legendHeight = math.max(48.0, (annualShares.length / columns).ceil() * 48.0);
         final desiredHeight = math.min(490.0, 260.0 + legendHeight);
         final height = math.min(desiredHeight, screen.height - 64);
-        return Dialog(
+        return frostedDialog(
           insetPadding: const EdgeInsets.all(24),
           child: SizedBox(
             width: width,
