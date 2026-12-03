@@ -1150,7 +1150,7 @@ Future<T?> showSoftDialog<T>({
       Positioned.fill(
         child: IgnorePointer(
           child: BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+            filter: ui.ImageFilter.blur(sigmaX: 0.8, sigmaY: 0.8),
             child: const SizedBox.expand(),
           ),
         ),
@@ -1181,7 +1181,7 @@ Future<bool> confirm(
               destructive: true,
             )
           : AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: dialogGlass,
         surfaceTintColor: Colors.transparent,
         titlePadding: const EdgeInsets.fromLTRB(24, 16, 16, 8),
         title: Row(
@@ -1277,10 +1277,7 @@ class CompactConfirmationDialog extends StatelessWidget {
         key: surfaceKey,
         width: 320,
         height: 238,
-        decoration: BoxDecoration(
-          color: Colors.white,
-
-        ),
+        decoration: const BoxDecoration(color: dialogGlass),
         child: Stack(
           children: [
             Positioned.fill(
