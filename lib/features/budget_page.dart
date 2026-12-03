@@ -312,7 +312,8 @@ class _RecordEditorState extends State<RecordEditor> {
     );
   }
 
-  static const double _inputHeight = 36;
+  final _inputKey = GlobalKey();
+  double? _inputHeight;
 
   void _bindFocus(FocusNode node) {
     node.addListener(() {
@@ -321,6 +322,12 @@ class _RecordEditorState extends State<RecordEditor> {
       final changed = on ? _focused.add(node) : _focused.remove(node);
       if (changed) setState(() {});
     });
+  }
+
+  void _matchInputHeight() {
+    final height = _inputKey.currentContext?.size?.height;
+    if (!mounted || height == null || height == _inputHeight) return;
+    setState(() => _inputHeight = height);
   }
 
   @override
@@ -534,7 +541,7 @@ class _RecordEditorState extends State<RecordEditor> {
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 12,
-          vertical: 6,
+          vertical: 12,
         ),
         hintText: showHint ? (amount ? '₱  0.00' : hint) : null,
         hintStyle: const TextStyle(color: Color(0xff9aabbf), fontSize: 13),
@@ -590,6 +597,7 @@ class _RecordEditorState extends State<RecordEditor> {
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _matchInputHeight());
     final a = parseCents(allotment.text) ?? 0,
         o = parseCents(obligation.text) ?? 0,
         d = parseCents(disbursement.text) ?? 0;
@@ -601,7 +609,7 @@ class _RecordEditorState extends State<RecordEditor> {
       for (final ref in uacsReferences)
         ref['code'] as String: ref['name'] as String,
     };
-    const gap = SizedBox(height: 8);
+    const gap = SizedBox(height: 14);
     Widget columnFields(List<Widget> children) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -631,10 +639,10 @@ class _RecordEditorState extends State<RecordEditor> {
       child: Dialog(
         key: const ValueKey('budget-record-dialog'),
         alignment: Alignment.center,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
         child: ConstrainedBox(
           key: const ValueKey('budget-record-dialog-size'),
-          constraints: const BoxConstraints(maxWidth: 660, minHeight: 500),
+          constraints: const BoxConstraints(maxWidth: 700, minHeight: 500),
           child: SingleChildScrollView(
             key: const ValueKey('budget-record-dialog-scroll'),
             padding: const EdgeInsets.fromLTRB(18, 14, 18, 24),
@@ -663,13 +671,14 @@ class _RecordEditorState extends State<RecordEditor> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 16),
                 _AlignedRecordColumns(
                   identity: columnFields([
                     field(
                       'Fiscal Year *',
                       yearField,
                       readOnly: true,
+                      boxKey: _inputKey,
                     ),
                     SelectField(
                       label: 'Program *',
@@ -678,7 +687,6 @@ class _RecordEditorState extends State<RecordEditor> {
                       arrowShiftRight: 9,
                       value: program,
                       dense: true,
-                      fieldHeight: _inputHeight,
                       width: double.infinity,
                       items: [
                         for (final p in programs)
@@ -769,7 +777,7 @@ class _RecordEditorState extends State<RecordEditor> {
                       remarks.text.isEmpty &&
                       !_focused.contains(remarksFocus),
                   summary: Container(
-                    padding: const EdgeInsets.fromLTRB(14, 9, 14, 9),
+                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                     decoration: BoxDecoration(
                       color: const Color(0xffe7f0fb),
                       borderRadius: BorderRadius.circular(12),
@@ -788,11 +796,11 @@ class _RecordEditorState extends State<RecordEditor> {
                             color: blue,
                           ),
                         ),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 14),
                         metric('Obligation Rate', rate(o, a)),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 12),
                         metric('Balance', money(a - o)),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 12),
                         metric('Disbursement Rate', rate(d, o)),
                       ],
                     ),
@@ -803,7 +811,7 @@ class _RecordEditorState extends State<RecordEditor> {
                     padding: const EdgeInsets.only(top: 14),
                     child: Text(error!, style: const TextStyle(color: red)),
                   ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 20),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -859,7 +867,7 @@ class _AlignedRecordColumns extends StatefulWidget {
 class _AlignedRecordColumnsState extends State<_AlignedRecordColumns> {
   final _leftKey = GlobalKey();
   final _remarksLabelKey = GlobalKey();
-  double _leftHeight = 390;
+  double _leftHeight = 450;
   double _labelHeight = 16;
 
   void _syncHeight() {
@@ -879,8 +887,8 @@ class _AlignedRecordColumnsState extends State<_AlignedRecordColumns> {
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) => _syncHeight());
-    final available = (_leftHeight - _labelHeight - 14).clamp(300.0, double.infinity).toDouble();
-    final summaryHeight = (available * .65).clamp(210.0, available - 90).toDouble();
+    final available = (_leftHeight - _labelHeight - 18).clamp(410.0, double.infinity).toDouble();
+    final summaryHeight = (available * .57).clamp(255.0, available - 150).toDouble();
     final remarksHeight = available - summaryHeight;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -891,7 +899,7 @@ class _AlignedRecordColumnsState extends State<_AlignedRecordColumns> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               widget.identity,
-              const SizedBox(height: 8),
+              const SizedBox(height: 14),
               widget.amounts,
             ],
           ),
@@ -931,7 +939,7 @@ class _AlignedRecordColumnsState extends State<_AlignedRecordColumns> {
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 14),
               SizedBox(height: summaryHeight, child: widget.summary),
             ],
           ),
