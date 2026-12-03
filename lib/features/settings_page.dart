@@ -472,7 +472,7 @@ class _ReferenceEditorState extends State<ReferenceEditor> {
         );
 
     return AlertDialog(
-      backgroundColor: Colors.white,
+      backgroundColor: dialogGlass,
       surfaceTintColor: Colors.transparent,
       titlePadding: const EdgeInsets.fromLTRB(24, 16, 16, 8),
       title: Stack(
