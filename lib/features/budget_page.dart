@@ -828,11 +828,11 @@ class _RecordEditorState extends State<RecordEditor> {
                       enabled: program.isNotEmpty,
                       child: FilledButton(
                         style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 10,
-                          ),
-                          visualDensity: VisualDensity.compact,
+                          fixedSize: const Size(88, 40),
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                         ),
                         onPressed: program.isEmpty ? null : save,
                         child: Text(widget.record == null ? 'Add' : 'Save'),
