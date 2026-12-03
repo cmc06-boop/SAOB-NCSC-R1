@@ -14,10 +14,18 @@ const cardShadow = [
 // Higher-contrast state layers for desktop mouse and keyboard interaction.
 WidgetStateProperty<Color?> buttonInteraction(Color color) =>
     WidgetStateProperty.resolveWith<Color?>((states) {
-      if (states.contains(WidgetState.disabled)) return Colors.transparent;
-      if (states.contains(WidgetState.pressed)) return color.withValues(alpha: 0.30);
-      if (states.contains(WidgetState.hovered)) return color.withValues(alpha: 0.20);
-      if (states.contains(WidgetState.focused)) return color.withValues(alpha: 0.20);
+      if (states.contains(WidgetState.disabled)) {
+        return Colors.transparent;
+      }
+      if (states.contains(WidgetState.pressed)) {
+        return color.withValues(alpha: 0.30);
+      }
+      if (states.contains(WidgetState.hovered)) {
+        return color.withValues(alpha: 0.20);
+      }
+      if (states.contains(WidgetState.focused)) {
+        return color.withValues(alpha: 0.20);
+      }
       return null;
     });
 
@@ -137,7 +145,9 @@ class GradientDialogBorder extends RoundedRectangleBorder {
 
   @override
   void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
-    if (rect.isEmpty) return;
+    if (rect.isEmpty) {
+      return;
+    }
     final outer = borderRadius.resolve(textDirection).toRRect(rect);
     const gradient = LinearGradient(
       begin: Alignment.centerLeft,
