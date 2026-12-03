@@ -7,7 +7,6 @@ const ink = Color(0xff132951);
 const muted = Color(0xff596d8d);
 const background = Color(0xffedf3fe);
 const line = Color(0xffdce4f3);
-const dialogGlass = Color(0xb3ffffff);
 const cardShadow = [
   BoxShadow(color: Color(0x12061c52), blurRadius: 22, offset: Offset(0, 8)),
 ];
@@ -117,11 +116,9 @@ ThemeData appTheme() => ThemeData(
   dividerTheme: const DividerThemeData(color: line, space: 1),
   dialogTheme: DialogThemeData(
     alignment: Alignment.center,
-    backgroundColor: dialogGlass,
+    backgroundColor: Colors.white,
     surfaceTintColor: Colors.transparent,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.all(Radius.circular(18)),
-    ),
+    shape: const GradientDialogBorder(),
     elevation: 8,
     shadowColor: const Color(0x30061c52),
   ),
@@ -137,4 +134,31 @@ abstract final class LoginLayout {
   static const cardPadding = 28.0;
   static const cardRadius = 28.0;
   static const fieldHeight = 48.0;
+}
+
+/// White dialog surfaces with a thin brand-colored outline.
+/// Paint inside the existing shape so dialog sizing and content stay unchanged.
+class GradientDialogBorder extends RoundedRectangleBorder {
+  const GradientDialogBorder({
+    super.borderRadius = const BorderRadius.all(Radius.circular(18)),
+  });
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    if (rect.isEmpty) {
+      return;
+    }
+    final outer = borderRadius.resolve(textDirection).toRRect(rect);
+    const gradient = LinearGradient(
+      begin: Alignment.centerLeft,
+      end: Alignment.centerRight,
+      colors: [Color(0xff245cb6), Color(0xff8db9ed), Color(0xffd42035)],
+      stops: [0, 0.5, 1],
+    );
+    canvas.drawDRRect(
+      outer,
+      outer.deflate(1.8),
+      Paint()..shader = gradient.createShader(rect),
+    );
+  }
 }
