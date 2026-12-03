@@ -275,7 +275,7 @@ class _ExcelImportDialogState extends State<ExcelImportDialog> {
   @override
   Widget build(BuildContext context) => PopScope(
     canPop: !_session.busy,
-    child: frostedDialog(
+    child: Dialog(
       key: const ValueKey('budget-import-dialog'),
       alignment: Alignment.center,
       insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 32),
