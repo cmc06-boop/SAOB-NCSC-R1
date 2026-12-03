@@ -835,7 +835,7 @@ class _RecordEditorState extends State<RecordEditor> {
                           visualDensity: VisualDensity.compact,
                         ),
                         onPressed: program.isEmpty ? null : save,
-                        child: const Text('Save'),
+                        child: Text(widget.record == null ? 'Add' : 'Save'),
                       ),
                     ),
                   ],
