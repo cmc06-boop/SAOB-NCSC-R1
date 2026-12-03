@@ -125,7 +125,7 @@ class _BackupDialogState extends State<BackupDialog> {
     return PopScope(
       canPop: !_busy,
       child: AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: dialogGlass,
         surfaceTintColor: Colors.transparent,
         title: Row(
           children: [
