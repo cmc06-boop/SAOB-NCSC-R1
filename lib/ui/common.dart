@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -1134,6 +1135,80 @@ String friendlyError(Object error) => error is FinanceError
     ? error.message
     : 'The operation could not be completed. Close any other copy of the app and try again.';
 
+/// Blur only the pixels underneath the rounded dialog surface.
+class FrostedDialogSurface extends StatelessWidget {
+  const FrostedDialogSurface({
+    super.key,
+    required this.child,
+    this.radius = 18,
+    this.tint = dialogGlass,
+  });
+
+  final Widget child;
+  final double radius;
+  final Color tint;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(radius),
+    child: BackdropFilter(
+      filter: ui.ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+      child: ColoredBox(color: tint, child: child),
+    ),
+  );
+}
+
+/// Keep Flutter's native AlertDialog layout and semantics, but frost its
+/// material surface rather than blurring the full modal route.
+class FrostedAlertDialog extends AlertDialog {
+  const FrostedAlertDialog({
+    super.key,
+    super.backgroundColor,
+    super.surfaceTintColor,
+    super.titlePadding,
+    super.title,
+    super.contentPadding,
+    super.content,
+    super.actionsPadding,
+    super.actionsAlignment,
+    super.actions,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final built = super.build(context);
+    if (built is! Dialog) return built;
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      elevation: built.elevation,
+      shadowColor: built.shadowColor,
+      insetPadding: built.insetPadding,
+      shape: built.shape,
+      alignment: built.alignment,
+      clipBehavior: built.clipBehavior,
+      child: FrostedDialogSurface(
+        child: built.child ?? const SizedBox.shrink(),
+      ),
+    );
+  }
+}
+
+/// Standard frosted dialog for custom forms and chart details.
+Dialog frostedDialog({
+  Key? key,
+  AlignmentGeometry? alignment,
+  EdgeInsets? insetPadding,
+  required Widget child,
+}) => Dialog(
+  key: key,
+  alignment: alignment,
+  insetPadding: insetPadding,
+  backgroundColor: Colors.transparent,
+  surfaceTintColor: Colors.transparent,
+  child: FrostedDialogSurface(child: child),
+);
+
 /// Show a modal with a dimmed, unblurred background.
 Future<T?> showSoftDialog<T>({
   required BuildContext context,
@@ -1166,7 +1241,7 @@ Future<bool> confirm(
               confirmLabel: confirmLabel == 'Confirm' ? 'Delete' : confirmLabel,
               destructive: true,
             )
-          : AlertDialog(
+          : FrostedAlertDialog(
         backgroundColor: dialogGlass,
         surfaceTintColor: Colors.transparent,
         titlePadding: const EdgeInsets.fromLTRB(24, 16, 16, 8),
@@ -1259,7 +1334,10 @@ class CompactConfirmationDialog extends StatelessWidget {
         borderRadius: BorderRadius.all(Radius.circular(24)),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Container(
+      child: FrostedDialogSurface(
+        radius: 24,
+        tint: Colors.transparent,
+        child: Container(
         key: surfaceKey,
         width: 320,
         height: 238,
@@ -1369,6 +1447,7 @@ class CompactConfirmationDialog extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }
