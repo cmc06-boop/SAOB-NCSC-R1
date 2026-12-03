@@ -7,6 +7,7 @@ const ink = Color(0xff132951);
 const muted = Color(0xff596d8d);
 const background = Color(0xffedf3fe);
 const line = Color(0xffdce4f3);
+const dialogGlass = Color(0xe6ffffff);
 const cardShadow = [
   BoxShadow(color: Color(0x12061c52), blurRadius: 22, offset: Offset(0, 8)),
 ];
@@ -116,7 +117,7 @@ ThemeData appTheme() => ThemeData(
   dividerTheme: const DividerThemeData(color: line, space: 1),
   dialogTheme: DialogThemeData(
     alignment: Alignment.center,
-    backgroundColor: Colors.white,
+    backgroundColor: dialogGlass,
     surfaceTintColor: Colors.transparent,
     shape: const GradientDialogBorder(),
     elevation: 8,
