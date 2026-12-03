@@ -656,7 +656,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('budget-import-dialog')), findsOneWidget);
       expect(find.text('Browse File'), findsOneWidget);
-      expect(find.widgetWithText(FilledButton, 'Import'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('budget-import-save')),
+          matching: find.text('Import'),
+        ),
+        findsOneWidget,
+      );
       expect(tester.widget<FilledButton>(
         find.byKey(const ValueKey('budget-import-save')),
       ).onPressed, isNull);
