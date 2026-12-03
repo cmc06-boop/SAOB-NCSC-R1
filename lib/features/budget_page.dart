@@ -669,7 +669,7 @@ class _RecordEditorState extends State<RecordEditor> {
                       ),
                     ),
                   ],
-                ),,
+                ),
               ),
               Flexible(
                 child: SingleChildScrollView(
