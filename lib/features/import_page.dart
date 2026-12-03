@@ -311,6 +311,7 @@ class _ExcelImportDialogState extends State<ExcelImportDialog> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   SizedBox(
+                    width: 88,
                     height: 40,
                     child: HoverScaleButton(
                       enabled: !_session.busy,
@@ -323,6 +324,7 @@ class _ExcelImportDialogState extends State<ExcelImportDialog> {
                   ),
                   const SizedBox(width: 8),
                   SizedBox(
+                    width: 88,
                     height: 40,
                     child: HoverScaleButton(
                       enabled: !_session.busy && _session.hasSelection,
@@ -338,7 +340,10 @@ class _ExcelImportDialogState extends State<ExcelImportDialog> {
                         onPressed: _session.busy || !_session.hasSelection
                             ? null
                             : () => _session.saveSelection(context),
-                        child: Text(_session.busy ? 'Importing…' : 'Import'),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(_session.busy ? 'Importing…' : 'Import'),
+                        ),
                       ),
                     ),
                   ),
