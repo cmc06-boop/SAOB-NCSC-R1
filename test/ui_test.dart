@@ -640,7 +640,8 @@ void main() {
         find.byKey(const ValueKey('budget-record-dialog-size')),
       );
       expect(recordMinSize.constraints.minHeight, 500);
-      expect(find.widgetWithText(FilledButton, 'Save'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'Add'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'Save'), findsNothing);
       expect(find.text('Save Record'), findsNothing);
       expect(tester.takeException(), isNull);
       // On compact windows the dialog body scrolls, so bring Cancel
@@ -655,6 +656,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('budget-import-dialog')), findsOneWidget);
       expect(find.text('Browse File'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'Import'), findsOneWidget);
       expect(tester.widget<FilledButton>(
         find.byKey(const ValueKey('budget-import-save')),
       ).onPressed, isNull);
