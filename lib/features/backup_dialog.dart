@@ -150,7 +150,7 @@ class _BackupDialogState extends State<BackupDialog> {
                   HoverScaleButton(
                     enabled: !_busy,
                     child: FilledButton(
-                      style: FilledButton.styleFrom(
+                      style: dialogPrimaryStyle(
                         backgroundColor: const Color(0xff1e3a8a),
                         foregroundColor: Colors.white,
                       ),
@@ -163,7 +163,18 @@ class _BackupDialogState extends State<BackupDialog> {
                   'Recover records from an existing backup file.',
                   HoverScaleButton(
                     enabled: !_busy,
-                    child: OutlinedButton(onPressed: _busy ? null : _chooseRestore, child: const Text('Select Backup File')),
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(88, 40),
+                        maximumSize: const Size(double.infinity, 40),
+                        visualDensity: VisualDensity.standard,
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                      ),
+                      onPressed: _busy ? null : _chooseRestore,
+                      child: const Text('Select Backup File'),
+                    ),
                   )),
                 if (_source != null) ...[
                   const SizedBox(height: 14),
