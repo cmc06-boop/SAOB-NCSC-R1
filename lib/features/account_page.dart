@@ -139,7 +139,7 @@ class _AccountDialogState extends State<AccountDialog> {
   );
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
+  Widget build(BuildContext context) => FrostedAlertDialog(
     backgroundColor: dialogGlass,
     surfaceTintColor: Colors.transparent,
     titlePadding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
